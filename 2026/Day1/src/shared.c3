@@ -9,12 +9,12 @@ excuse LESS_THAN_K_FREQS;
 const sz K = 3;
 
 
-fn HashMap{int, int} get_freq_map(File f, String program_name) {
+fn HashMap{int, int} get_freq_map(InStream in, String program_name) {
   HashMap{int, int} counts;
   counts.tinit();
 
   // Count frequencies
-  while (try line = io::treadline(&f)) {
+  while (try line = io::treadline(in)) {
     int? num = line.to_int();
     if (catch reason = num) {
       io::eprintfn("%s: cannot convert '%s' to an integer!", program_name, line);

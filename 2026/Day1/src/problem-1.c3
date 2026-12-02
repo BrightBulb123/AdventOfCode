@@ -6,8 +6,8 @@ import std::collections::map;
 import std::collections::list;
 
 
-fn void? solution(File f, String program_name) {
-  HashMap{int, int} counts = shared::get_freq_map(f, program_name);
+fn void? solution(InStream in, String program_name) {
+  HashMap{int, int} counts = shared::get_freq_map(in, program_name);
 
   // Bucket Sort, where the index in the array represents the frequency of the items in that spot
   List{int}[] buckets = shared::fill_buckets(counts);
@@ -32,7 +32,7 @@ fn void? solution(File f, String program_name) {
   }
 
   int[] arr_results = results.to_array(tmem);
-  int result        = array::@product(arr_results);
+  int result = array::@product(arr_results);
   io::printfn("%s: The result is %d.", program_name, result);
 }
 
