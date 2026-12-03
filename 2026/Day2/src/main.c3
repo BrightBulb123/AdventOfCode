@@ -4,7 +4,7 @@ import std::io;
 fn int main(String[] args) {
   String program_name = args[0];
   if (args.len < 3) {
-    io::eprintfn("USAGE: %s <problem-number> <input-file>", program_name);
+    io::eprintfn("USAGE: %s <problem-number> <input-file (or - for stdin)>", program_name);
     return 2;
   }
 
